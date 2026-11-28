@@ -58,6 +58,9 @@ public class Definition
         LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2Bgm));
         LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2Skill));
         LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2Item));
+        LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2SwitchState));
+        LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2RuleState));
+        LoadDefinitionsFromEnum(Game.DANGANRONPA2, typeof(Enums.Dr2FlagCompare));
     }
 
     /// <summary>

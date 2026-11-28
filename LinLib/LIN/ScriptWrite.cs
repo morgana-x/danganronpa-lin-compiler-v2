@@ -16,13 +16,20 @@ public static class ScriptWrite
     /// <param name="append">Whether to append the contents of the compiled script to the output file or to replace the latter's contents</param>
     static public void WriteSource(Script s, StreamWriter file, Game game = Game.BASE, bool append = false)
         {
+            bool isDr2 = game == Game.DANGANRONPA2;
+            byte ifFlagCheck = isDr2 ? (byte)0x4D : (byte)0x3C;
             int indentLevel = 0;
             int shouldPlaceBracket = 0;
             int shouldPlaceBrackedChoice = 0;
             foreach (ScriptEntry e in s.ScriptData)
             {
+                bool isCheckObject = !isDr2 && e.Opcode == 0x29;
+                bool isCheckCharacter = e.Opcode == 0x27;
+                bool isCheck = isCheckObject || isCheckCharacter;
+                bool isChoice = e.Opcode == 0x2B;
+                bool isFlagCheck = e.Opcode == ifFlagCheck;
 
-                if (( (e.Opcode == 0x2B || e.Opcode == 0x29 || e.Opcode == 0x27) && shouldPlaceBrackedChoice > 0))
+                if ((isChoice || isCheck) && shouldPlaceBrackedChoice > 0)
                 {
                     shouldPlaceBrackedChoice -= 1;
                     if (indentLevel > 0)
@@ -32,12 +39,12 @@ public static class ScriptWrite
                     file.Write(new string('\t', indentLevel));
                     file.Write('}');
                     file.Write('\n');
-                    if (e.Opcode == 0x29 || e.Opcode == 0x27)
+                    if (isCheck)
                     {
                         indentLevel = 0;
                     }
                 }
-                if ((e.Opcode == 0x29 || e.Opcode == 0x27) && shouldPlaceBracket > 0)// || (s.ScriptData.IndexOf(e) + 1 < s.ScriptData.Count) && s.ScriptData[s.ScriptData.IndexOf(e) + 1].Opcode == 0x29)))
+                if (isCheck && shouldPlaceBracket > 0) // || (s.ScriptData.IndexOf(e) + 1 < s.ScriptData.Count) && s.ScriptData[s.ScriptData.IndexOf(e) + 1].Opcode == 0x29)))
                 {
 
                     if ((true))
@@ -52,21 +59,21 @@ public static class ScriptWrite
                     file.Write('}');
                     file.Write('\n');
                 }
-                /*if (e.Opcode == 0x29 || e.Opcode == 0x27) // CheckObject, Check Character
-                {
+            /*if (e.Opcode == 0x29 || e.Opcode == 0x27) // CheckObject, Check Character
+            {
 
-                    if (indentLevel > 0)
-                    {
-                        indentLevel -= 1;//-= 1;
-                    }
-                    indentLevel += 1;
-                    if (shouldPlaceBracket > 0)
-                    {
-                        shouldPlaceBracket -= 1;
-                        File.WriteLine("}");
-                    }
-                }*/
-                if (s.ScriptData.IndexOf(e) > 1 && (s.ScriptData[s.ScriptData.IndexOf(e) - 2].Opcode == 0x3C)) // If flag check
+                if (indentLevel > 0)
+                {
+                    indentLevel -= 1;//-= 1;
+                }
+                indentLevel += 1;
+                if (shouldPlaceBracket > 0)
+                {
+                    shouldPlaceBracket -= 1;
+                    File.WriteLine("}");
+                }
+            }*/
+                if (s.ScriptData.IndexOf(e) > 1 && s.ScriptData[s.ScriptData.IndexOf(e) - 2].Opcode == ifFlagCheck) // If flag check
                 {
                     if (indentLevel > 0)
                     {
@@ -118,13 +125,13 @@ public static class ScriptWrite
                     file.Write(")");
                 }
                 file.WriteLine();
-                if (e.Opcode == 0x29 || e.Opcode == 0x27 || e.Opcode == 0x3C || (e.Opcode == 0x2B)) // Check Object, Check Character, If_Flag
+                if (isCheck || isFlagCheck || isChoice) // Check Object, Check Character, If_Flag
                 {
                     file.Write(new string('\t', indentLevel));
                     file.Write('{');
                     file.Write('\n');
                     indentLevel += 1;
-                    if (e.Opcode != 0x2B)
+                    if (!isChoice)
                     {
                         shouldPlaceBracket += 1;
                     }

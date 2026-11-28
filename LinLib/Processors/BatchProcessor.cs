@@ -28,7 +28,7 @@ public class BatchProcessor : BaseProcessor
         try
         {
             if (decompileScripts)
-                ScriptWrite.WriteSource(s.Value, outPath);
+                ScriptWrite.WriteSource(s.Value, outPath, s.Value.Game);
             else
                 ScriptWrite.WriteCompiled(s.Value, outPath, s.Value.Game);
         }
