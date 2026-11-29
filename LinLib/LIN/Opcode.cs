@@ -27,9 +27,7 @@ public class Opcode
                 { 0x00, new Opcode("TextCount", [2]) { _endianLittle = true}},
                 { 0x01, new Opcode("LoadSprite", 3) }, // Mostly Unknown 
                 { 0x02, new Opcode("Text", [2]) },
-                {
-                    0x03, new Opcode("TextboxFormat", 1)
-                }, // Textbox format, 0 = other char speaking, 4 = player character speaking / thoughts
+                { 0x03, new Opcode("TextboxFormat", 1) }, // Textbox format, 0 = other char speaking, 4 = player character speaking / thoughts
                 { 0x04, new PostProcessingEffectOpcode("PostProcessingFilter", 4) }, // 0 No Filter, 1 Sepia Tone
                 { 0x05, new Opcode("Movie", [1, 1]) },
                 { 0x06, new Opcode("Animation", [2, 2, 2, 1, 1])  },
@@ -61,10 +59,7 @@ public class Opcode
                 { 0x29, new Opcode("CheckObject", 1) },
                 { 0x2A, new Opcode("SetLabel", [2]) }, // Arguments 1 and 2 make up the label [ID] // See 0x34
                 { 0x2B, new Opcode("SetOption", 1) }, // Choice??
-       
-                {
-                    0x2D, new Opcode("CameraFlash", -1)
-                }, // IF CAUSING ISSUE THIS IS THE PROBLEM!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+                { 0x2D, new Opcode("CameraFlash", -1) }, // IF CAUSING ISSUE THIS IS THE PROBLEM!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
                 { 0x2E, new Opcode("CameraShake", 2) },
                 { 0x2F, new Opcode(null, 10) },
                 { 0x30, new Opcode("ShowBackground", 3) },
@@ -77,10 +72,7 @@ public class Opcode
                 { 0x39, new CheckFlagRelationOpcode("CheckRelationB", [2, 1, 2]) },
                 { 0x3A, new Opcode("WaitInput", 0) },
                 { 0x3B, new Opcode("WaitFrame", 0) },
-                { 0x3C, new Opcode("If_FlagCheck", 0) },
-                { 0x4B, new Opcode("WaitInputDR2", -1) },
-                { 0x4C, new Opcode("WaitFrameDR2", 0) },
-                { 0x4D, new Opcode(null, -1) }
+                { 0x3C, new Opcode("If_FlagCheck", 0) }
             }
         },
 
@@ -88,30 +80,49 @@ public class Opcode
             Game.DANGANRONPA2, new Dictionary<byte, Opcode>
             {
                 { 0x01, new Opcode(null, 4) },
+                { 0x07, new Opcode("SpotSelection", 5) },
                 { 0x0A, new Opcode("SoundA", [2, 1])},
+                { 0x12, new HandbookRuleOpcode("SetHandbookRule", [1, 1]) },
+                { 0x13, new Opcode(null, 2) },
                 { 0x14, new TrialCameraOpcodeDr2("TrialCamera", [1, 2, 1, 1, 1]) },
-                { 0x15, new Opcode(null, 4) },
-                { 0x1A, new Opcode("StopScript", 0)},
+                { 0x15, new Opcode("LoadMap", 4) },
+                { 0x16, new Opcode(null, 2) },
+                { 0x17, new Opcode("SetCameraPosition", [1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1]) },
+                { 0x18, new Opcode("SetCameraParameters", [1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1]) },
                 { 0x19, new Opcode("LoadScript", [1, 2, 2]) },
+                { 0x1A, new Opcode("StopScript", 0)},
                 { 0x1B, new Opcode("RunScript", [1, 2, 2]) },
-                { 0x29, new Opcode(null, 0xD) },
-                { 0x2A, new Opcode(null, 0xC) },
+                { 0x1D, new Opcode("AutoAdvanceText", 0) },
+                { 0x24, new Opcode("SetIslandModeStat", [1, 1, 2]) },
+                { 0x28, new Opcode(null, 4) },
+                { 0x29, new Opcode("SetEntityPosition", [1, 1, 2, 1, 1, 2, 1, 1, 2, 1]) },
+                { 0x2A, new Opcode("MoveEntity", [1, 1, 2, 1, 1, 2, 1, 1, 1, 1]) },
                 { 0x2C, new Opcode("EndOfJump", [2]) },
                 { 0x2D, new Opcode("CameraFlash", [1, 2, 2, 1, 1, 1, 1, 1, 1, 1])},
-                { 0x2E, new Opcode(null, 5) },
-                { 0x30, new Opcode(null, 2) },
+                { 0x2E, new Opcode("CameraShake", [1, 1, 2, 1]) },
+                { 0x2F, new SwitchGameStateOpcode("SwitchGameState", [2]) },
+                { 0x30, new Opcode("SwitchCase", [2]) },
+                { 0x31, new Opcode("NovelPageBreak", 0) },
                 { 0x32, new Opcode("SelectOption", 1)},
-                { 0x34, new Opcode(null, -1) },
-                { 0x37, new Opcode("ShowCG", [1, 1, 1])},
+                { 0x33, new Opcode(null, 4) },
+                { 0x34, new Opcode("SetRubyText", [1, 1, 1]) },
+                { 0x35, new Opcode(null, 2) },
+                { 0x36, new Opcode(null, 1) },
+                { 0x37, new Opcode("ShowCG", [2, 1]) },
+                { 0x38, new Opcode(null, 2) },
+                { 0x39, new Opcode(null, 2) },
                 { 0x3A, new Opcode("SetGameState", [1, 1, 2]) },
                 { 0x3B, new Opcode("StartJump", [2]) },
+                { 0x3C, new Opcode("SetMapColor", [1, 1, 1, 1]) },
                 { 0x3D, new ScreenEffectOpcode("ScreenEffect", [1, 1, 2, 1])},
                 { 0x3E, new Opcode("Hangman", 2)},
+                { 0x3F, new Opcode("NovelConditionalPageBreak", 0) },
                 { 0x46, new CheckFlagSubOpcode("CheckFlagE", [1, 1, 1, 1])},
                 { 0x47, new CheckFlagOpcode("CheckFlagF", [2, 1, 2])}, //new CheckFlagItemOpcode("CheckItem", [2, 1, 2]) },
+                { 0x48, new CheckIslandModeStatOpcode("CheckIslandModeStat") },
                 { 0x49, new CheckFlagSubOpcode("CheckFlagG",  [1, 1, 1, 2])},
                 { 0x4A, new CheckFlagRelationOpcode("CheckRelationC",  [2, 1, 2])},
-                { 0x4B, new Opcode("WaitInput", -1) },
+                { 0x4B, new Opcode("WaitInput", 0) },
                 { 0x4C, new Opcode("WaitFrame", 0) },
                 { 0x4D, new Opcode("If_FlagCheck", 0)}
             }
@@ -322,45 +333,30 @@ public class Opcode
                 if (name != null) OpcodesByName[game][name] = op;
             }
     }
-
     public static string GetOpName(byte op, Game game = Game.BASE)
     {
-        if (game != Game.BASE)
-            if (Opcodes[game].ContainsKey(op))
-            {
-                var opName = Opcodes[game][op]._name;
-                if (opName != null)
-                    return opName;
-            }
-
-        if (Opcodes[Game.BASE].ContainsKey(op))
-        {
-            var opName = Opcodes[Game.BASE][op]._name;
-            if (opName != null)
-                return opName;
-        }
-
-        return "0x" + op.ToString("X2");
+        return GetOpcodeById(op, game).Name ?? $"0x{op:X2}";
     }
 
     public static byte GetOpcodeByName(string name, Game game = Game.BASE)
     {
-        if (game != Game.BASE)
-            if (OpcodesByName[game].ContainsKey(name))
-                return OpcodesByName[game][name];
-        if (OpcodesByName[Game.BASE].ContainsKey(name))
-            return OpcodesByName[Game.BASE][name];
+        if (OpcodesByName.TryGetValue(game, out var gameOpcodes))
+        {
+            if (gameOpcodes.TryGetValue(name, out byte opcode)) return opcode;
+        }
+        if (OpcodesByName[Game.BASE].TryGetValue(name, out byte baseOpcode))
+        {
+            if (GetOpcodeById(baseOpcode, game).Name == name) return baseOpcode;
+        }
         return byte.Parse(name.Substring(2), NumberStyles.HexNumber);
     }
-
     public static Opcode GetOpcodeById(byte op, Game game = Game.BASE)
     {
-        if (game != Game.BASE)
-            if (Opcodes[game].ContainsKey(op))
-                return Opcodes[game][op];
-        if (Opcodes[Game.BASE].ContainsKey(op))
-            return Opcodes[Game.BASE][op];
-
-        return new Opcode("0x" + op.ToString("X2"), -1);
+        if (Opcodes.TryGetValue(game, out var gameOpcodes))
+        {
+            if (gameOpcodes.TryGetValue(op, out var opcode)) return opcode;
+        }
+        if (Opcodes[Game.BASE].TryGetValue(op, out var baseOpcode)) return baseOpcode;
+        return new Opcode($"0x{op:X2}", -1);
     }
 }

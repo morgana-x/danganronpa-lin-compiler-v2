@@ -282,7 +282,30 @@ public static class Enums
 
         CHR_UNKNOWN2 = 56
     }
+    public enum Dr2SwitchState
+    {
+        SWITCH_RANDOM = 0x07,
+        SWITCH_LEVEL = 0x20,
+        SWITCH_MONOCOINS = 0x21,
+        SWITCH_NEXT_LEVEL = 0x25,
+        SWITCH_TOTAL_XP = 0x26
+    }
 
+    public enum Dr2RuleState
+    {
+        RULE_HIDDEN = 0,
+        RULE_AVAILABLE = 1
+    }
+
+    public enum Dr2FlagCompare
+    {
+        CMP_EQUAL = 0,
+        CMP_NOT_EQUAL = 1,
+        CMP_GREATER_THAN = 2,
+        CMP_LESS_THAN = 3,
+        CMP_GREATER_OR_EQUAL = 4,
+        CMP_LESS_OR_EQUAL = 5
+    }
     public enum Dr2Item
     {
     }
